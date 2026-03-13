@@ -1,0 +1,10 @@
+build/
+.venv/
+venv/
+.env
+
+__pycache__/
+.python-version
+
+*.py[cod]
+
