@@ -1,23 +1,42 @@
-"""
-URL configuration for OmixFlowCore project.
+"""URL configuration for OmixFlowCore project.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Exposes REST API endpoints for OmixFlow Hub and Studio under /api/v1/.
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from apps.accounts.views import OrganizationViewSet, ProfileViewSet
+from apps.pipelines.views import WorkflowViewSet, ComponentViewSet
+from apps.social.views import (
+    PostViewSet,
+    DiscussionThreadViewSet,
+    PipelineReviewViewSet,
+    ConferenceViewSet,
+)
+from apps.workspaces.views import (
+    WorkspaceViewSet,
+    WorkspaceDatasetViewSet,
+    WorkspaceSnippetViewSet,
+)
+
+# API v1 Router configuration
+router = DefaultRouter()
+router.register(r"workflows", WorkflowViewSet, basename="workflow")
+router.register(r"pipelines", WorkflowViewSet, basename="pipeline")  # Alias for convenience
+router.register(r"components", ComponentViewSet, basename="component")
+router.register(r"posts", PostViewSet, basename="post")
+router.register(r"discussions", DiscussionThreadViewSet, basename="discussion")
+router.register(r"reviews", PipelineReviewViewSet, basename="review")
+router.register(r"conferences", ConferenceViewSet, basename="conference")
+router.register(r"workspaces", WorkspaceViewSet, basename="workspace")
+router.register(r"datasets", WorkspaceDatasetViewSet, basename="dataset")
+router.register(r"snippets", WorkspaceSnippetViewSet, basename="snippet")
+router.register(r"organizations", OrganizationViewSet, basename="organization")
+router.register(r"profiles", ProfileViewSet, basename="profile")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/v1/", include(router.urls)),
 ]
