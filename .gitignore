@@ -7,4 +7,6 @@ __pycache__/
 .python-version
 
 *.py[cod]
+*.sqlite3
+db.sqlite3
 
