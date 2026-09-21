@@ -7,7 +7,14 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
-from apps.accounts.views import OrganizationViewSet, ProfileViewSet
+from apps.accounts.views import (
+    OrganizationViewSet,
+    ProfileViewSet,
+    LoginView,
+    SignupView,
+    MeView,
+    LogoutView,
+)
 from apps.pipelines.views import WorkflowViewSet, ComponentViewSet
 from apps.social.views import (
     PostViewSet,
@@ -38,5 +45,10 @@ router.register(r"profiles", ProfileViewSet, basename="profile")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/v1/auth/login/", LoginView.as_view(), name="auth-login"),
+    path("api/v1/auth/signup/", SignupView.as_view(), name="auth-signup"),
+    path("api/v1/auth/me/", MeView.as_view(), name="auth-me"),
+    path("api/v1/auth/logout/", LogoutView.as_view(), name="auth-logout"),
     path("api/v1/", include(router.urls)),
 ]
+
